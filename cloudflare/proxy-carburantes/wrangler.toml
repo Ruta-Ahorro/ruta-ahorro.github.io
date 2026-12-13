@@ -1,0 +1,9 @@
+name = "proxy-carburantes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Ejecutar el Worker cerca de Madrid (GCP europe-southwest1), para que las
+# peticiones al Ministerio salgan desde España. Sin esto se ejecutaría junto al
+# runner de GitHub (EE. UU.), que es justo lo que el Ministerio bloquea.
+[placement]
+region = "gcp:europe-southwest1"

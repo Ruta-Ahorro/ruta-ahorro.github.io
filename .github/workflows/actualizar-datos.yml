@@ -28,8 +28,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Descargar datos del Ministerio
+        # energia.serviciosmin.gob.es no acepta conexiones desde los runners de
+        # GitHub (EE. UU.). Se descarga a través del Worker de Cloudflare
+        # cloudflare/proxy-carburantes, que se ejecuta en Madrid. Si el Worker
+        # fallara, se intenta directamente contra el Ministerio.
         run: |
-          curl -sSf --retry 3 --retry-delay 30 \
+          curl -sSf --retry 3 --retry-delay 30 --max-time 180 \
+            'https://proxy-carburantes.spainfacts.workers.dev/' \
+            -o /tmp/estaciones_raw.json \
+          || curl -sSf --retry 2 --retry-delay 30 --connect-timeout 30 --max-time 180 \
             'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/' \
             -o /tmp/estaciones_raw.json
 
