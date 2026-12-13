@@ -1016,7 +1016,7 @@ async function fetchGasStations() {
     }
 
     const localDataUrl = '/data/estaciones.json';
-    const apiUrl = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+    const apiUrl = 'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
 
     try {
         let jsonData = null;
