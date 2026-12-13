@@ -73,7 +73,7 @@ las paradas de repostaje para ahorrar dinero en cada viaje.
 
 ## Datos y servicios
 
-- **Precios de carburantes:** [API de Geoportal Gasolineras del Ministerio](https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/).
+- **Precios de carburantes:** [API de Geoportal Gasolineras del Ministerio](https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/).
   Un workflow de GitHub Actions ([actualizar-datos.yml](.github/workflows/actualizar-datos.yml))
   descarga los datos dos veces al día, los convierte a un formato interno compacto
   (números y claves cortas, ~2,4 MB frente a los ~12 MB del API) y los publica en

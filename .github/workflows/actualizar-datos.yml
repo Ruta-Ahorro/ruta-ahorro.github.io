@@ -30,7 +30,7 @@ jobs:
       - name: Descargar datos del Ministerio
         run: |
           curl -sSf --retry 3 --retry-delay 30 \
-            'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/' \
+            'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/' \
             -o /tmp/estaciones_raw.json
 
       - name: Convertir al formato interno de la app
