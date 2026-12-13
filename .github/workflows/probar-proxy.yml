@@ -1,0 +1,21 @@
+# TEMPORAL: comprueba desde un runner de GitHub que el Worker de Cloudflare
+# llega al Ministerio. Borrar antes de fusionar el PR.
+name: Probar proxy carburantes
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnóstico del Worker
+        run: curl -sS --max-time 120 https://proxy-carburantes.spainfacts.workers.dev/diag; echo
+      - name: Descarga completa a través del Worker
+        run: |
+          curl -sSf -D - --max-time 180 https://proxy-carburantes.spainfacts.workers.dev/ -o /tmp/estaciones_raw.json | grep -iE "^HTTP|x-upstream|cf-placement|cf-ray"
+          ls -l /tmp/estaciones_raw.json
+      - name: Procesar con el script de la app
+        run: node scripts/procesar-estaciones.js /tmp/estaciones_raw.json /tmp/estaciones.json
